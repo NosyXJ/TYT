@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a0c10" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="TYT 2027" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<title>Design By Cengiz • 2027 TYT Takip Sistemi</title>
+<style>
+  :root {
+    --bg-base: #0a0c10;
+    --bg-surface: rgba(20, 24, 33, 0.72);
+    --bg-card: rgba(28, 34, 48, 0.58);
+    --bg-card-hover: rgba(36, 44, 62, 0.75);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-highlight: rgba(139, 168, 255, 0.25);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --accent-primary: #6366f1;
+    --accent-secondary: #38bdf8;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+    --accent-violet: #a855f7;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.14) 0%, transparent 42%),
+      radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.10) 0%, transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.08) 0%, transparent 45%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(10, 12, 16, 0.78);
+    border-bottom: 1px solid var(--border-glass);
+    padding: 14px 24px;
+  }
+
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+  }
+
+  .brand-title h1 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-title p {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .countdown-pill {
+    background: rgba(99, 102, 241, 0.14);
+    border: 1px solid rgba(99, 102, 241, 0.32);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #c7d2fe;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    color: var(--text-main);
+    padding: 7px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-highlight);
+  }
+
+  .btn-sm {
+    padding: 4px 9px;
+    font-size: 11.5px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent-primary), #4f46e5);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .btn-danger {
+    color: #fda4af;
+    border-color: rgba(244, 63, 94, 0.25);
+  }
+
+  .btn-danger:hover {
+    background: rgba(244, 63, 94, 0.15);
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 22px auto 0;
+    padding: 0 20px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border-glass);
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 9px 16px;
+    border-radius: var(--radius-md);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .nav-tab:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .nav-tab.active {
+    background: var(--bg-card);
+    color: #fff;
+    border-color: var(--border-highlight);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  }
+
+  .tab-panel {
+    display: none;
+    animation: fadeIn 0.22s ease;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+
+  .card {
+    background: var(--bg-surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-glass);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+
+  .stat-value {
+    font-size: 26px;
+    font-weight: 800;
+    margin: 6px 0 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    transition: width 0.35s ease;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .badge-high { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.3); }
+  .badge-med { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+  .badge-low { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+  .badge-ok { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+  .badge-routine { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.3); }
+
+  .day-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .day-pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    color: var(--text-muted);
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .day-pill.active {
+    background: var(--accent-primary);
+    color: #fff;
+    border-color: var(--accent-primary);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+  }
+
+  .block-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    margin-bottom: 11px;
+    transition: all 0.2s ease;
+  }
+
+  .block-item:hover {
+    border-color: var(--border-highlight);
+    background: var(--bg-card-hover);
+  }
+
+  .block-item.completed {
+    opacity: 0.60;
+    border-color: rgba(16, 185, 129, 0.35);
+    background: rgba(16, 185, 129, 0.06);
+  }
+
+  .block-item.completed .block-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .custom-check {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--text-dim);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    transition: all 0.15s ease;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .custom-check.checked {
+    background: var(--accent-emerald);
+    border-color: var(--accent-emerald);
+  }
+
+  .block-content {
+    flex: 1;
+  }
+
+  .block-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+
+  .block-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .block-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .block-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-glass);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+  }
+
+  th {
+    background: rgba(15, 19, 28, 0.85);
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border-glass);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    vertical-align: top;
+  }
+
+  tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .input, .select {
+    width: 100%;
+    background: rgba(12, 15, 22, 0.85);
+    border: 1px solid var(--border-glass);
+    color: var(--text-main);
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    outline: none;
+  }
+
+  .input:focus, .select:focus {
+    border-color: var(--accent-primary);
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .strategy-box {
+    background: rgba(15, 20, 30, 0.65);
+    border-left: 3px solid var(--accent-secondary);
+    padding: 12px 15px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+
+  .strategy-box strong {
+    color: #e0f2fe;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .net-bar-row {
+    margin-bottom: 12px;
+  }
+  .net-bar-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #131824;
+    border: 1px solid var(--border-highlight);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+
+  .modal-box h3 {
+    margin-bottom: 14px;
+    font-size: 16px;
+  }
+
+  .modal-field {
+    margin-bottom: 12px;
+  }
+
+  .modal-field label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .topbar { padding: 12px 16px; }
+    .container { padding: 0 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">YKS</div>
+      <div class="brand-title">
+        <h1>Design By Cengiz • 2027 TYT Takip Sistemi</h1>
+        <p>Hedef: Bursa Uludağ Üni. – Elektrik / Elektronik Teknolojisi • 26 Haftalık Sadece TYT Planı (345 Geo &amp; Prob)</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="countdown-pill" id="countdownPill">⏳ Pencere: Hesaplanıyor...</div>
+      <button class="btn" onclick="exportBackup()" title="Verileri JSON olarak yedekle">💾 Yedek Al</button>
+      <button class="btn" onclick="document.getElementById('importFile').click()" title="Yedekten geri yükle">📂 Yükle</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('dashboard', this)">📊 Genel Bakış</button>
+    <button class="nav-tab" onclick="switchTab('weekly', this)">📅 Haftalık Bloklar</button>
+    <button class="nav-tab" onclick="switchTab('topics', this)">📚 Konu &amp; Kamp Takibi</button>
+    <button class="nav-tab" onclick="switchTab('daily', this)">✍️ Günlük Kayıt</button>
+    <button class="nav-tab" onclick="switchTab('exams', this)">📈 Deneme Analizi</button>
+    <button class="nav-tab" onclick="switchTab('resources', this)">🎥 Kamp &amp; Kaynaklar</button>
+    <button class="nav-tab" onclick="switchTab('roadmap', this)">🗺️ Konu Yol Haritası</button>
+  </nav>
+
+  <!-- TAB 1: DASHBOARD -->
+  <section id="tab-dashboard" class="tab-panel active">
+    <div class="grid-4">
+      <div class="card">
+        <div class="stat-label">Haftalık Görev İlerlemesi</div>
+        <div class="stat-value" id="statWeeklyPct">%0</div>
+        <div class="stat-sub" id="statWeeklySub">0 / 0 görev tamamlandı</div>
+        <div class="progress-wrap"><div class="progress-bar" id="barWeekly" style="width:0%"></div></div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Konu Bitirme Durumu</div>
+        <div class="stat-value" id="statTopicPct">%0</div>
+        <div class="stat-sub" id="statTopicSub">0 / 0 başlık tamamlandı</div>
+        <div class="progress-wrap"><div class="progress-bar" id="barTopics" style="width:0%; background: linear-gradient(90deg, #10b981, #38bdf8);"></div></div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Son TYT Deneme Neti</div>
+        <div class="stat-value" id="statLastNet">45,25 Net</div>
+        <div class="stat-sub" id="statAvgNet">Genel TYT Ort: 44,19 Net</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Haftalık Dengeli Tempo</div>
+        <div class="stat-value" id="statTempo">~28 Sa</div>
+        <div class="stat-sub">TYT odaklı • deneme günü dahil</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚡ Bugünün / Seçili Günün Blokları</div>
+          <button class="btn btn-sm" onclick="resetWeeklyChecks()">Haftayı Sıfırla</button>
+        </div>
+        <div class="day-pills" id="dashDayPills"></div>
+        <div id="dashTodayBlocks"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🎯 Ders Bazlı Net Durumu &amp; Strateji</div>
+        </div>
+        <div id="subjectNets"></div>
+
+        <div class="strategy-box" id="strategyGap">
+          <strong>Net Açığı Önceliği</strong>
+          <span id="strategyGapText">Deneme verisi bekleniyor...</span>
+        </div>
+        <div class="strategy-box" style="border-left-color: var(--accent-amber);">
+          <strong>Plan Mantığı: Önce Matematik &amp; Fen Temeli</strong>
+          Matematik haftada 3 ana blok + Salı/Çarşamba tekrar slotlarına yayıldı; Geometri (345) 2, Problemler (345) 2 ana blok. Fen derslerinde her blok <em>30 dk video + 10 dk kendi notun + kısa test + yanlış analizi</em> sırasıyla ilerler; Biyoloji Pazartesi etüdünde, Biyoloji/Kimya notları Cumartesi sabahı tekrar edilir. Pazar akşamı ağır konu yoktur: tek hafta Felsefe, çift hafta Din Kültürü + hafif Fen kartları.
+        </div>
+        <div class="strategy-box" style="border-left-color: var(--accent-violet);">
+          <strong>Deneme &amp; Rutin Düzeni</strong>
+          Pazar 10:15 Genel TYT (165 dk) + analiz. Çarşamba etüdü: tek haftalarda matematik, çift haftalarda Türkçe Branş (40 soru). Cumartesi Sosyal Branş (20 dk). Paragraf rutini haftada 3–4 gün, problem rutini Salı/Perşembe/Cuma.
+        </div>
+        <div class="strategy-box" style="border-left-color: var(--accent-emerald);">
+          <strong>26 Haftalık Yol Haritası &amp; Kayıt Koruması</strong>
+          21.12.2026 başlangıçlı 26 haftalık pencere (TYT: 19.06.2027 Cumartesi) <strong>Konu Yol Haritası</strong> sekmesinde tutulur. Sürüm yenilemelerinde günlük kayıtların, denemelerin ve yol haritası işaretlerin korunur.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📊 Ders Bazlı Haftalık Blok Dağılımı</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ders / Alan</th>
+              <th>Haftalık Hacim</th>
+              <th>Öncelik</th>
+              <th>Ana Kamp &amp; Kaynak</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TYT Matematik</strong></td>
+              <td><strong id="vol_mat">-</strong></td>
+              <td><span class="badge badge-high">1. Derece</span></td>
+              <td>Mikroorijinal TYT Matematik fasikülleri (kamp yok)</td>
+            </tr>
+            <tr>
+              <td><strong>Problemler</strong></td>
+              <td><strong id="vol_prob">-</strong></td>
+              <td><span class="badge badge-high">1. Derece</span></td>
+              <td>345 TYT Problemler Soru Bankası (kamp yerine kitap)</td>
+            </tr>
+            <tr>
+              <td><strong>Geometri</strong></td>
+              <td><strong id="vol_geo">-</strong></td>
+              <td><span class="badge badge-med">Yüksek</span></td>
+              <td>345 TYT Geometri Soru Bankası (kamp yerine kitap)</td>
+            </tr>
+            <tr>
+              <td><strong>Fen Bilimleri (Fiz/Kim/Biy)</strong></td>
+              <td><strong id="vol_fen">-</strong></td>
+              <td><span class="badge badge-med">Yüksek (hızlı net)</span></td>
+              <td>12 Günde Kritik Konular Kampları (Fizik / Kimya / Biyoloji)</td>
+            </tr>
+            <tr>
+              <td><strong>Türkçe (Paragraf + Dil B.)</strong></td>
+              <td><strong id="vol_tr">-</strong></td>
+              <td><span class="badge badge-high">Hız &amp; Net</span></td>
+              <td>Rüştü Hoca Paragraf + Dil Bilgisi Kampları (video) • 345 TYT Türkçe SB (soru)</td>
+            </tr>
+            <tr>
+              <td><strong>Sosyal Bilimler</strong></td>
+              <td><strong id="vol_sos">-</strong></td>
+              <td><span class="badge badge-med">Orta</span></td>
+              <td>Ardıç Tarih + Coğrafyanın Kodları (Kritik Konular + Harita) • 3D Tarih SB • 345 Coğrafya SB • Benim Hocam Felsefe/Din notları (Pazar)</td>
+            </tr>
+            <tr>
+              <td><strong>Genel TYT Deneme</strong></td>
+              <td><strong id="vol_deneme">-</strong></td>
+              <td><span class="badge badge-ok">Haftalık Kontrol</span></td>
+              <td>Tam sınav simülasyonu + Yanlış defteri tamiri</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: WEEKLY BLOCKS -->
+  <section id="tab-weekly" class="tab-panel">
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-header">
+        <div class="card-title">📅 Haftalık Blok &amp; Rutin Planı (Düzenlenebilir)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="openAddWeeklyModal()">➕ Yeni Blok Ekle</button>
+          <button class="btn btn-sm" onclick="resetWeeklyChecks()">🔄 İşaretleri Temizle</button>
+          <button class="btn btn-danger btn-sm" onclick="restoreDefaultWeekly()">↩ Varsayılan Programa Dön</button>
+        </div>
+      </div>
+      <div id="allWeeklyContainer"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">⏱️ Günlük Tempo Özeti</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Gün</th>
+              <th>Okul Etüdü</th>
+              <th>Ev Çalışması</th>
+              <th>Tahmini Süre</th>
+            </tr>
+          </thead>
+          <tbody id="tempoTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TOPICS -->
+  <section id="tab-topics" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📚 Konu &amp; Kamp İlerleme Takibi (Düzenlenebilir)</div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="stat-sub" id="topicCounterLabel">0 / 0 tamamlandı</span>
+          <button class="btn btn-primary btn-sm" onclick="openAddTopicModal()">➕ Yeni Konu Ekle</button>
+          <button class="btn btn-danger btn-sm" onclick="restoreDefaultTopics()">↩ Varsayılana Dön</button>
+        </div>
+      </div>
+      <div class="filter-bar" id="topicFilters"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:46px;">Durum</th>
+              <th>Ders</th>
+              <th>Konu / Alt Başlık</th>
+              <th>Öncelik</th>
+              <th>Kaynak ve Kamp Notu</th>
+              <th style="width:110px;">İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="topicsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: DAILY LOG -->
+  <section id="tab-daily" class="tab-panel">
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-header">
+        <div class="card-title">➕ Yeni Günlük Blok Kaydı Ekle</div>
+      </div>
+      <form onsubmit="addDailyLog(event)">
+        <div class="form-grid">
+          <input type="text" id="logDate" class="input" placeholder="Tarih (ör. 18.12.2026)" required />
+          <select id="logDay" class="select">
+            <option value="Pzt">Pazartesi</option>
+            <option value="Sal">Salı</option>
+            <option value="Çar">Çarşamba</option>
+            <option value="Per">Perşembe</option>
+            <option value="Cum">Cuma</option>
+            <option value="Cmt">Cumartesi</option>
+            <option value="Paz">Pazar</option>
+          </select>
+          <select id="logPlace" class="select">
+            <option value="Ev">Ev</option>
+            <option value="Okul etüdü">Okul etüdü</option>
+          </select>
+          <input type="text" id="logSubject" class="input" placeholder="Ders (ör. Problemler)" required />
+          <input type="number" id="logTarget" class="input" placeholder="Hedef Soru / Dk" />
+          <input type="number" id="logActual" class="input" placeholder="Gerçekleşen Soru / Dk" />
+          <input type="number" id="logWrong" class="input" placeholder="Yanlış Sayısı" />
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input type="text" id="logTopic" class="input" style="flex:1; min-width:240px;" placeholder="Konu / görev ve kısa değerlendirme notu..." required />
+          <button type="submit" class="btn btn-primary">Kaydet</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🗂️ Kayıtlı Çalışma Geçmişi</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tarih</th>
+              <th>Gün</th>
+              <th>Yer</th>
+              <th>Ders</th>
+              <th>Konu / Görev</th>
+              <th>Hedef</th>
+              <th>Gerçek</th>
+              <th>Yanlış</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="dailyTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: EXAMS -->
+  <section id="tab-exams" class="tab-panel">
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-header">
+        <div class="card-title">➕ Yeni Deneme Sonucu Ekle (Genel TYT veya Branş)</div>
+      </div>
+      <form onsubmit="addExamLog(event)">
+        <div class="form-grid">
+          <input type="text" id="exDate" class="input" placeholder="Tarih (ör. 20.12.2026)" required />
+          <select id="exType" class="select">
+            <option value="Genel TYT">Genel TYT</option>
+            <option value="Türkçe Branş">Türkçe Branş (40 Soru)</option>
+            <option value="Sosyal Branş">Sosyal Branş (20 Soru)</option>
+          </select>
+          <input type="text" id="exSubject" class="input" value="Tüm dersler" placeholder="Ders / Yayın" required />
+          <input type="number" id="exRight" class="input" placeholder="Doğru" required />
+          <input type="number" id="exWrong" class="input" placeholder="Yanlış" required />
+          <input type="number" id="exBlank" class="input" placeholder="Boş" required />
+          <input type="number" id="exDuration" class="input" value="165" placeholder="Süre (dk)" />
+        </div>
+        <div class="form-grid">
+          <input type="number" step="0.25" id="exNetTr" class="input" placeholder="Türkçe net (ops.)" />
+          <input type="number" step="0.25" id="exNetSos" class="input" placeholder="Sosyal net (ops.)" />
+          <input type="number" step="0.25" id="exNetMat" class="input" placeholder="Matematik net (ops.)" />
+          <input type="number" step="0.25" id="exNetFen" class="input" placeholder="Fen net (ops.)" />
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-muted);">
+            <input type="checkbox" id="exEasy" /> Kolay/özel deneme (ortalamaya katma)
+          </label>
+        </div>
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+          <input type="text" id="exMissing" class="input" placeholder="Konu eksiği analizi..." />
+          <input type="text" id="exCareless" class="input" placeholder="Dikkat &amp; süre hatası analizi..." />
+          <input type="text" id="exAction" class="input" placeholder="Sonraki aksiyon..." />
+        </div>
+        <button type="submit" class="btn btn-primary">Denemeyi Ekle (Net Otomatik Hesaplanır)</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">📈 Deneme Net Geçmişi &amp; Hata Analizi</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tarih</th>
+              <th>Tür</th>
+              <th>D / Y / B</th>
+              <th>Net</th>
+              <th>Konu Eksiği</th>
+              <th>Dikkat &amp; Süre Hatası</th>
+              <th>Sonraki Aksiyon</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="examsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: RESOURCES -->
+  <section id="tab-resources" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🎥 Kamp, Öğretmen &amp; Soru Bankası Rehberi (Düzenlenebilir)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="openAddResourceModal()">➕ Yeni Kaynak Ekle</button>
+          <button class="btn btn-danger btn-sm" onclick="restoreDefaultResources()">↩ Varsayılana Dön</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ders</th>
+              <th>Kamp / Oynatma Listesi</th>
+              <th>Kitap / Kaynak</th>
+              <th>Programda Kullanım</th>
+              <th>Hızlı Arama</th>
+              <th style="width:110px;">İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="resourcesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: ROADMAP -->
+  <section id="tab-roadmap" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">🗺️ 26 Haftalık Konu Yol Haritası (21.12.2026 → TYT 19.06.2027)</div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="stat-sub" id="roadmapCounterLabel">0 / 26 hafta tamamlandı</span>
+          <button class="btn btn-sm" onclick="setRoadmapPhaseFilter('Tümü')">Tümü</button>
+          <button class="btn btn-sm" onclick="setRoadmapPhaseFilter('Faz 1-2')">Faz 1–2</button>
+          <button class="btn btn-sm" onclick="setRoadmapPhaseFilter('Faz 3-4')">Faz 3–4</button>
+          <button class="btn btn-sm" onclick="setRoadmapPhaseFilter('Faz 5')">Faz 5</button>
+          <button class="btn btn-danger btn-sm" onclick="restoreDefaultRoadmap()">↩ Yol Haritasını Sıfırla</button>
+        </div>
+      </div>
+      <div class="strategy-box" style="border-left-color: var(--accent-secondary); margin-bottom:14px;">
+        <strong>Nasıl okunur?</strong>
+        Her satır 1 hafta (Pazartesi başlar). <em>Haftalık Bloklar</em> sekmesi NE ZAMAN çalışacağını, bu tablo HANGİ KONUYU çalışacağını söyler. Eşleme: <b>Mat</b> → Pzt/Çar/Cmt matematik blokları • <b>Prob</b> (gri yazı) → Çar/Cmt problem blokları • <b>Geo</b> → Pzt/Per • <b>Türkçe</b> → Salı dil bilgisi + paragraf • <b>Fen</b> → Biy Pzt, Fiz Salı, Kim Cuma • <b>Sosyal</b> → Tarih Çar, Coğrafya + Harita Kampı Cuma (ilk 7 hafta harita günü de var), Felsefe (tek hafta) / Din (çift hafta) Pazar akşamı. Her Cumartesi Sosyal branş sabit, tabloda yazmaz.<br>
+        <b>Kayma kuralı:</b> haftayı aksatırsan haritayı kaydırma. O haftanın en önemli 1 konusunu Cumartesi tekrar slotuna al, kalanı düşür. Çıkış kriteri tutmuyorsa bile bir sonraki satıra geç.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:52px;">Bitti</th>
+              <th>Hafta / Tarih</th>
+              <th>Faz</th>
+              <th>Mat &amp; Prob (345)</th>
+              <th>Geo (345)</th>
+              <th>Türkçe</th>
+              <th>Fen (Fiz • Kim • Biy)</th>
+              <th>Sosyal</th>
+              <th>Çıkış Kriteri</th>
+            </tr>
+          </thead>
+          <tbody id="roadmapTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- EDIT / ADD MODAL -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal-box">
+    <h3 id="modalTitle">Düzenle</h3>
+    <form id="modalForm" onsubmit="saveModalForm(event)">
+      <div id="modalFields"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal()">İptal</button>
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+
+  const DEFAULT_WEEKLY = [
+    { id: 'w1', day: 'Pazartesi', block: 'Rutin', place: 'Okul Etüdü', task: 'Paragraf Rutini', target: '15–20 Paragraf', desc: '345 TYT Türkçe SB’den paragraf; sakin, süre baskısız okuma (taktikler için Rüştü Hoca Paragraf Kampı videoları).' },
+    { id: 'w1b', day: 'Pazartesi', block: 'Etüt Blok', place: 'Okul Etüdü', task: 'Biyoloji (12 Günde Kritik Konular)', target: '~60 dk', desc: '30 dk kamp videosu + 10 dk kendi notunu çıkar + 345 TYT Biyoloji SB’den az ama analizli test.' },
+    { id: 'w2', day: 'Pazartesi', block: 'Blok 1', place: 'Ev (1/2)', task: 'TYT Matematik', target: '~75 dk', desc: 'Mikroorijinal TYT Matematik fasikülü: yol haritasındaki konunun anlatımı + ilgili testler.' },
+    { id: 'w3', day: 'Pazartesi', block: 'Blok 2', place: 'Ev (2/2)', task: 'Geometri (345 Kitap — 1/2)', target: '~75 dk', desc: '345 TYT Geometri SB: kısa konu özeti/örnek + kazanım ve analizli testler.' },
+    { id: 'w4', day: 'Salı', block: 'Rutin', place: 'Okul Etüdü', task: 'Problem Rutini', target: '10–12 Problem', desc: '345 Problemler ile ısınma rutini; doğru denklem kurma pratiği.' },
+    { id: 'w5', day: 'Salı', block: 'Blok 1', place: 'Ev (1/2)', task: 'Fizik (12 Günde Kritik Konular)', target: '~75 dk', desc: '30 dk kamp videosu + 10 dk kendi notun + 345 TYT Fizik SB’den kısa test; yanlışları analiz et.' },
+    { id: 'w6', day: 'Salı', block: 'Blok 2', place: 'Ev (2/2)', task: 'Dil Bilgisi (45 dk) + Matematik Tekrarı (30 dk)', target: '~75 dk', desc: '0’dan Dil Bilgisi 1 video + 1 test (45 dk); kalan 30 dk Pazartesi matematik konusundan soru tekrarı.' },
+    { id: 'w7', day: 'Çarşamba', block: 'Rutin', place: 'Okul Etüdü', task: 'Paragraf Rutini', target: '15–20 Paragraf', desc: '345 TYT Türkçe SB’den paragraf. (Problem rutini bugünkü ana problem bloğunun içine dahildir.)' },
+    { id: 'w8', day: 'Çarşamba', block: 'Branş Deneme', place: 'Okul Etüdü', task: 'Matematik Etüdü / Türkçe Branş (2 haftada 1)', target: '55 Dk', desc: 'Tek haftalarda 55 dk matematik soru çözümü (yanlış tekrarı); çift haftalarda 40 soruluk Türkçe branş denemesi + analiz.' },
+    { id: 'w9', day: 'Çarşamba', block: 'Blok 1', place: 'Ev (1/2)', task: 'Problemler Ana Bloğu (345 — 1/2)', target: '~90 dk', desc: 'Günlük problem rutini dahil: 345 TYT Problemler SB üzerinden konu başlığı ve ilgili testler.' },
+    { id: 'w10', day: 'Çarşamba', block: 'Blok 2', place: 'Ev (2/2)', task: 'Tarih (12 Günde Kritik Konular)', target: '~75 dk', desc: 'Ardıç Tarih 12 Günde Kritik Konular Kampı: yol haritasındaki ünitenin videosu + 3D TYT Tarih SB’den test.' },
+    { id: 'w11', day: 'Perşembe', block: 'Rutin', place: 'Okul Etüdü', task: 'Problem Rutini', target: '10–12 Problem', desc: '345 Problemler ile temel pratiği; Çarşamba ana bloğundaki konuların tekrarı.' },
+    { id: 'w12', day: 'Perşembe', block: 'Blok 1', place: 'Ev (1/2)', task: 'TYT Matematik', target: '~75 dk', desc: 'Mikroorijinal fasikülde sıradaki konu + test bitimi.' },
+    { id: 'w13', day: 'Perşembe', block: 'Blok 2', place: 'Ev (2/2)', task: 'Geometri (345 Kitap — 2/2)', target: '~75 dk', desc: '345 TYT Geometri SB: sıradaki başlık ve yanlış analizi (haftanın 2. ve son Geo bloğu).' },
+    { id: 'w14', day: 'Cuma', block: 'Rutin', place: 'Okul Etüdü', task: 'Paragraf + Problem Rutini', target: '15 Paragraf + 10 Problem', desc: 'Haftalık paragraf hata özetiyle birlikte sakin çözüm ve 345 problem pratiği.' },
+    { id: 'w15', day: 'Cuma', block: 'Blok 1', place: 'Ev (1/2)', task: 'Kimya (12 Günde Kritik Konular)', target: '~75 dk', desc: '30 dk kamp videosu + 10 dk kendi notun + 345 TYT Kimya SB’den kısa test; yanlış analizi şart.' },
+    { id: 'w16', day: 'Cuma', block: 'Blok 2', place: 'Ev (2/2)', task: 'Coğrafya (Haritalar + Kritik Konular)', target: '~75 dk', desc: 'Coğrafyanın Kodları: yol haritasındaki Coğrafya ünitesi (12 Günde Kritik Konular) + Harita Kampı günü (ilk 7 hafta) + 345 Coğrafya SB’den test.' },
+    { id: 'w17', day: 'Cumartesi', block: 'Rutin', place: 'Ev (Sabah)', task: 'Paragraf (10) + Fen Not Tekrarı (30 dk)', target: '10 Paragraf + 30 dk', desc: 'Kısa paragraf ısınması; ardından hafta boyunca çıkardığın Biyoloji/Kimya notlarının tekrarı. Yol haritasında Fen branş yazan haftalarda (12 ve 22) bu 30 dk mini Fen testi + yanlış defteri olur.' },
+    { id: 'w18', day: 'Cumartesi', block: 'Blok 1', place: 'Ev (1/3)', task: 'TYT Matematik (Tekrar)', target: '~80 dk', desc: 'TYT Matematik haftalık konu pekiştirme ve eksik testlerin bitimi.' },
+    { id: 'w19', day: 'Cumartesi', block: 'Blok 2', place: 'Ev (2/3)', task: 'Problemler Ana Bloğu (345 — 2/2)', target: '~90 dk', desc: 'Günlük problem rutini dahil: 345 TYT Problemler SB devam başlığı + karma set.' },
+    { id: 'w20', day: 'Cumartesi', block: 'Branş Deneme', place: 'Ev (3/3)', task: 'Sosyal Branş Denemesi (20 Dk)', target: '20 Soru / 20 Dk', desc: 'Sosyal branş denemesi + yanlış çıkan Tarih/Coğrafya/Felsefe kavram tekrarı.' },
+    { id: 'w21', day: 'Pazar', block: 'Deneme', place: 'Ev (10:15)', task: 'Haftalık Genel TYT Denemesi (165 Dk)', target: '120 Soru / 165 Dk', desc: 'Türkçe 55 dk • Mat+Geo 65 dk • Fen 25 dk • Sosyal 20 dk. (Deneme günü rutin yok.)' },
+    { id: 'w22', day: 'Pazar', block: 'Blok 1', place: 'Ev (Öğleden Sonra)', task: 'Deneme Analizi & Yanlış Defteri', target: '~75 dk', desc: 'Yanlış/boşların çözümü ve Deneme Analizi sekmesine veri girişi.' },
+    { id: 'w23', day: 'Pazar', block: 'Blok 2', place: 'Ev (Akşam)', task: 'Felsefe / Din Kültürü + Fen Kartları + Hafta Planı', target: '~60 dk', desc: 'Yol haritasındaki hafta tekse Felsefe, çiftse Din Kültürü (Benim Hocam ders notları): 30 dk kısa konu + ~10 soru. Sonra 15 dk fen kartları, 10 dk gelecek haftanın hedefleri. Ağır konu yok.' }
+  ];
+
+  const DEFAULT_TOPICS = [
+    { id: 't1', subject: 'Paragraf', topic: '0’dan Paragraf Kampı (Rüştü Hoca — taktikler) + 345 TYT Türkçe SB paragraf soruları', priority: 'Çok yüksek', note: 'Haftada 3-4 gün paragraf rutini + 2 haftada bir Çarşamba Türkçe Branş Denemesi.' },
+    { id: 't2', subject: 'Dil bilgisi', topic: '0’dan Dil Bilgisi Kampı (Rüştü Hoca — Ses Bilgisi → Cümle Öğeleri)', priority: 'Çok yüksek', note: 'Salı Blok 2 (45 dk) kamp videosu + pratik test.' },
+    { id: 't3', subject: 'TYT Matematik', topic: 'Mikroorijinal TYT Matematik fasikülleri (konu sırası Yol Haritası’nda)', priority: 'Çok yüksek', note: 'Kamp yok, fasikülle ilerleme: Pzt, Per ve Cmt ana blokları + Salı/Çarşamba tekrar slotları.' },
+    { id: 't4', subject: 'Problemler', topic: '345 TYT Problemler SB (Oran-Orantı, Sayı-Kesir, Yaş, Yüzde, Hareket, İşçi-Havuz)', priority: 'Çok yüksek', note: 'Çarşamba ve Cumartesi 2 ana problem bloğu (kamp yok, kitapla ilerleme).' },
+    { id: 't5', subject: 'Geometri', topic: '345 TYT Geometri SB 1. Kitap (Temel Kavramlar, Üçgenler, Dörtgenler, Çember)', priority: 'Yüksek', note: 'Pazartesi ve Perşembe blokları (haftada 2 blok, kamp yok).' },
+    { id: 't6', subject: 'Fen Bilimleri', topic: 'Fizik: Fizikfinito 12 Günde TYT Fizik Kritik Konular 2026-2027 + 345 TYT Fizik SB', priority: 'Yüksek', note: 'Salı Blok 1 (haftada 1 Fizik bloğu; video + not + kısa test).' },
+    { id: 't7', subject: 'Fen Bilimleri', topic: 'Kimya: Meschemy Kimya 12 Günde TYT Kritik Konular + 345 TYT Kimya SB', priority: 'Yüksek', note: 'Cuma Blok 1 (video + not + kısa test) + Cumartesi sabah not tekrarı.' },
+    { id: 't8', subject: 'Fen Bilimleri', topic: 'Biyoloji: Biosem 12 Günde TYT Biyoloji Kritik Konular + 345 TYT Biyoloji SB', priority: 'Yüksek', note: 'Pazartesi etüdü (~60 dk) + Cumartesi sabah not tekrarı.' },
+    { id: 't9', subject: 'Tarih', topic: 'Ardıç Tarih 12 Günde TYT Tarih Kritik Konular + 3D TYT Tarih SB', priority: 'Orta', note: 'Çarşamba Blok 2: haftada 1 ünite (sıra Yol Haritası’nda, ilk tur 12 hafta).' },
+    { id: 't10', subject: 'Coğrafya', topic: 'Dünya Harita Bilgisi Çalışmaları 2026-2027 (Coğrafyanın Kodları, 7 gün)', priority: 'Orta', note: 'İlk 7 hafta Cuma Blok 2’de haftada 1 gün; sonra harita turu hafta 15’te.' },
+    { id: 't11', subject: 'Coğrafya', topic: 'Coğrafyanın Kodları 12 Günde TYT Coğrafya Kritik Konular 2027 + 345 TYT Coğrafya SB', priority: 'Orta', note: 'Cuma Blok 2: haftada 1 ünite (sıra Yol Haritası’nda).' },
+    { id: 't12', subject: 'Felsefe', topic: 'Benim Hocam TYT Felsefe ders notları', priority: 'Orta', note: 'Pazar akşamı Blok 2, tek haftalar + Cumartesi Sosyal Branş yanlış analizi.' },
+    { id: 't13', subject: 'Din Kültürü', topic: 'Benim Hocam TYT Din Kültürü ve Ahlak Bilgisi ders notları', priority: 'Orta', note: 'Pazar akşamı Blok 2, çift haftalar + Cumartesi Sosyal Branş yanlış analizi.' }
+  ];
+
+
+  const DEFAULT_RESOURCES = [
+    { id: 'r1', subject: 'Problemler', teacher: 'Kitap Odaklı İlerleme (Kamp Yok)', book: '345 TYT Problemler Soru Bankası', usage: 'Çarşamba Blok 1 & Cumartesi Blok 2: Haftada 2 ana problem bloğu.', query: '345 TYT Problemler soru bankası' },
+    { id: 'r2', subject: 'TYT Matematik', teacher: 'Kamp yok — fasikülle ilerleme', book: 'Mikroorijinal TYT Matematik (fasikül)', usage: 'Pazartesi, Perşembe ve Cumartesi ana matematik blokları.', query: 'Mikroorijinal TYT Matematik' },
+    { id: 'r3', subject: 'Geometri', teacher: 'Kitap Odaklı İlerleme (Kamp Yok)', book: '345 TYT Geometri SB 1. Kitap', usage: 'Pazartesi Blok 2 & Perşembe Blok 2 (haftada 2 blok).', query: '345 TYT Geometri soru bankası' },
+    { id: 'r4', subject: 'Paragraf', teacher: 'Rüştü Hoca – 0’dan Paragraf Kampı (taktik videoları)', book: '345 TYT Türkçe SB (paragraf soruları)', usage: 'Haftada 3-4 gün paragraf rutini + 2 haftada bir Çarşamba Türkçe Branş Denemesi.', query: 'Rüştü Hoca 0 dan Paragraf Kampı' },
+    { id: 'r5', subject: 'Dil bilgisi', teacher: 'Rüştü Hoca – 0’dan Dil Bilgisi Kampı', book: '345 TYT Türkçe SB (dil bilgisi bölümleri)', usage: 'Salı Blok 2 (45 dk).', query: 'Rüştü Hoca 0 dan Dil Bilgisi Kampı' },
+    { id: 'r6', subject: 'Tarih', teacher: 'Ardıç Tarih – 12 Günde TYT Tarih Kritik Konular Kampı', book: '3D TYT Tarih Soru Bankası', usage: 'Çarşamba Blok 2 (haftada 1 ünite).', query: 'Ardıç Tarih 12 Günde TYT Tarih Kritik Konular Kampı' },
+    { id: 'r7', subject: 'Coğrafya (Harita)', teacher: 'Coğrafyanın Kodları – Dünya Harita Bilgisi Çalışmaları 2026-2027', book: 'Dilsiz Harita + 345 TYT Coğrafya SB', usage: 'İlk 7 hafta Cuma Blok 2 (haftada 1 gün).', query: 'Coğrafyanın Kodları Dünya Harita Bilgisi Çalışmaları 2026 2027' },
+    { id: 'r8', subject: 'Coğrafya', teacher: 'Coğrafyanın Kodları – 12 Günde TYT Coğrafya Kritik Konular 2027', book: '345 TYT Coğrafya SB', usage: 'Cuma Blok 2 (haftada 1 ünite).', query: 'Coğrafyanın Kodları 12 Günde TYT Coğrafya Kritik Konular 2027' },
+    { id: 'r9', subject: 'Fizik', teacher: 'Fizikfinito – 12 Günde TYT Fizik Kritik Konular 2026-2027', book: '345 TYT Fizik SB', usage: 'Salı Blok 1 (haftada 1 blok).', query: 'Fizikfinito 12 Günde TYT Fizik Kritik Konular 2026 2027' },
+    { id: 'r10', subject: 'Kimya', teacher: 'Meschemy Kimya – 12 Günde TYT Kritik Konular Kampı', book: '345 TYT Kimya SB', usage: 'Cuma Blok 1 + Cumartesi sabah not tekrarı.', query: 'Meschemy Kimya 12 Günde TYT Kritik Konular Kampı' },
+    { id: 'r11', subject: 'Biyoloji', teacher: 'Biosem Biyoloji – 12 Günde TYT Biyoloji Kritik Konular YKS 2027', book: '345 TYT Biyoloji SB', usage: 'Pazartesi etüdü (~60 dk).', query: 'Biosem Biyoloji 12 Günde TYT Biyoloji Kritik Konular YKS 2027' },
+    { id: 'r12', subject: 'Felsefe', teacher: 'Kamp yok — ders notlarıyla ilerleme', book: 'Benim Hocam TYT Felsefe Ders Notları', usage: 'Pazar Blok 2 (tek haftalar).', query: 'TYT Felsefe konu anlatımı' },
+    { id: 'r13', subject: 'Din Kültürü', teacher: 'Kamp yok — ders notlarıyla ilerleme', book: 'Benim Hocam TYT Din Kültürü ve Ahlak Bilgisi Ders Notları', usage: 'Pazar Blok 2 (çift haftalar).', query: 'TYT Din Kültürü konu anlatımı' }
+  ];
+
+
+  const DEFAULT_ROADMAP = [
+    // FAZ 1: TEMEL OMURGA (1–6. Hafta)
+    { id: 'wk1', week: 1, phase: 'Faz 1', startDate: '21.12.2026', mat: 'Temel Kavramlar, Sayı Basamakları; Çarpanlara Ayırma tamir', prob: 'Isınma rutini (345)', geo: 'Doğruda & Üçgende Açılar (345)', tr: 'Ses Bilgisi + Paragraf rutini', fen: 'Fiz: Fizik Bilimine Giriş + Madde/Özellikler • Kim: Atom • Biy: Canlıların Ortak Özellikleri', sos: 'Tar: Tarih Bilimi ve Zaman • Coğ: Doğa ve İnsan + Dünya’nın Şekli/Hareketleri (Harita Gün 1) • Fels: Felsefeye Giriş', exitRule: '2 test + yanlış sebep etiketi' },
+    { id: 'wk2', week: 2, phase: 'Faz 1', startDate: '28.12.2026', mat: 'Bölme-Bölünebilme, EBOB-EKOK', prob: 'Isınma rutini (345)', geo: 'Üçgende Uzunluk, Açıortay (345)', tr: 'Yazım Kuralları + Paragraf rutini', fen: 'Fiz: Hareket (tamir + testler) • Kim: Periyodik Sistem • Biy: Temel Bileşenler', sos: 'Tar: İlk Türk Devletleri (Hun-Göktürk-Uygur) • Coğ: Coğrafi Konum + Harita Bilgisi (Harita Gün 2) • Din: Bilgi ve İnanç', exitRule: '1 özet not + 2 test' },
+    { id: 'wk3', week: 3, phase: 'Faz 1', startDate: '04.01.2027', mat: 'Rasyonel, Basit Eşitsizlik, Mutlak Değer', prob: 'Isınma rutini (345)', geo: 'Kenarortay, Üçgende Alan (345)', tr: 'Noktalama + Sözcükte Anlam + Paragraf rutini', fen: 'Fiz: Kuvvet ve Hareket (Newton) • Kim: Kimyasal Türler Arası Etkileşimler • Biy: Hücre ve Organeller', sos: 'Tar: İslam Tarihi (Hz. Muhammed → Abbasi) • Coğ: Atmosfer: Sıcaklık-Basınç-Rüzgâr (Harita Gün 3) • Fels: Bilgi Felsefesi', exitRule: 'Yanlışların sebebini ayır' },
+    { id: 'wk4', week: 4, phase: 'Faz 1', startDate: '11.01.2027', mat: 'Üslü & Köklü Sayılar (kalan testler)', prob: 'Denklem kurma giriş (345)', geo: 'Eşlik & Benzerlik (345)', tr: 'Sözcükte Yapı, İsim', fen: 'Fiz: İş-Güç-Enerji • Kim: Maddenin Halleri • Biy: Madde Geçişleri', sos: 'Tar: Türk-İslam Devletleri (Karahanlı-Gazneli-Selçuklu) • Coğ: Nem-Yağış + İklim Tipleri (Harita Gün 4) • Din: İslam ve İbadet', exitRule: '2 test + not tekrarı' },
+    { id: 'wk5', week: 5, phase: 'Faz 1', startDate: '18.01.2027', mat: 'Oran-Orantı, Denklem Kurma', prob: 'Oran-Orantı problemleri (345)', geo: 'Çokgenler, Dörtgenlere Giriş (345)', tr: 'Sıfat, Zamir, Tamlamalar + Cümlede Anlam', fen: 'Fiz: Isı-Sıcaklık-Genleşme • Kim: Karışımlar • Biy: Canlıların Sınıflandırılması', sos: 'Tar: Anadolu Selçuklu + Beylikler • Coğ: İç Kuvvetler / Yer Şekilleri (Harita Gün 5) • Fels: Varlık Felsefesi', exitRule: '1 özet not + 2 test' },
+    { id: 'wk6', week: 6, phase: 'Faz 1', startDate: '25.01.2027', mat: 'İlk 12 konu karma tekrar', prob: 'Sayı, Kesir, Yaş (345)', geo: 'Özel Dörtgenler (345)', tr: 'Zarf, Edat, Bağlaç, Ünlem', fen: 'Fiz: Basınç + Kaldırma Kuvveti • Kim: Asit-Baz-Tuz • Biy: Hücre Bölünmeleri (Mitoz-Mayoz)', sos: 'Tar: Osmanlı Kuruluş Dönemi • Coğ: Dış Kuvvetler (Harita Gün 6) • Din: Ahlak ve Değerler', exitRule: 'Özet not + 2 karma set' },
+
+    // FAZ 2: GENİŞLEME & KATMAN (7–12. Hafta)
+    { id: 'wk7', week: 7, phase: 'Faz 2', startDate: '01.02.2027', mat: 'Fonksiyonlar giriş', prob: 'Yüzde, Kâr-Zarar (345)', geo: 'Çember ve Daire 1 (345)', tr: 'Fiil, Kip, Ek Fiil', fen: 'Fiz: Elektrostatik • Kim: Kimya Her Yerde • Biy: Kalıtım (Mendel)', sos: 'Tar: Osmanlı Yükseliş (Fatih-Yavuz-Kanuni) • Coğ: Su-Toprak-Bitki Örtüsü (Harita Gün 7) • Fels: Ahlak Felsefesi', exitRule: '2 test + yanlış defteri' },
+    { id: 'wk8', week: 8, phase: 'Faz 2', startDate: '08.02.2027', mat: 'Fonksiyonlar devam', prob: 'Karışım, Hareket, Grafik (345)', geo: 'Çember devam, Katı Cisimler giriş (345)', tr: 'Fiilimsiler, Çatı', fen: 'Fiz: Elektrik Akımı-Devreler • Kim: Temel Kanunlar + Mol • Biy: Kalıtım devam + Eşeyli Üreme', sos: 'Tar: Osmanlı Teşkilat ve Kültür • Coğ: Nüfus ve Göç • Din: Allah-İnsan İlişkisi', exitRule: 'Kural hatası kapatma' },
+    { id: 'wk9', week: 9, phase: 'Faz 2', startDate: '15.02.2027', mat: 'Polinom / 2. Derece temel', prob: 'İşçi-Havuz + karma problem seti (345)', geo: 'Katı Cisimler (345)', tr: 'Cümlenin Ögeleri, Türleri', fen: 'Fiz: Manyetizma • Kim: Kimyasal Hesaplamalar (Mol devam) • Biy: Ekosistem', sos: 'Tar: Yeni Çağ Avrupa + Osmanlı Duraklama • Coğ: Yerleşme + Ekonomik Faaliyetler • Fels: Sanat & Siyaset Felsefesi', exitRule: '1 tam tekrar + 2 test' },
+    { id: 'wk10', week: 10, phase: 'Faz 2', startDate: '22.02.2027', mat: 'Kümeler, Mantık', prob: 'Zamanlı problem seti (345)', geo: 'Analitik Geometri giriş (345)', tr: 'Anlatım Bozukluğu; Söz/Cümle', fen: 'Fiz: Dalgalar • Kim: Kimyasal Tepkimeler • Biy: Ekoloji devam (madde döngüleri)', sos: 'Tar: Osmanlı Gerileme + XVIII. yy • Coğ: Türkiye’nin Yer Şekilleri • Din: Hz. Muhammed & Vahiy-Akıl', exitRule: 'Süre tutarak 1 set' },
+    { id: 'wk11', week: 11, phase: 'Faz 2', startDate: '01.03.2027', mat: 'Permütasyon-Olasılık, Veri-İstatistik', prob: 'Genel 345 tarama', geo: 'Analitik Geometri devam (345)', tr: 'Paragrafta Anlam', fen: 'Fiz: Optik (yansıma/kırılma) • Kim: Kimya karma set • Biy: Biyoloji karma set', sos: 'Tar: XIX. yy: Tanzimat-Islahat-Meşrutiyet • Coğ: Türkiye İklim-Bitki-Akarsu-Göl • Fels: Din & Bilim Felsefesi', exitRule: 'Not kartı güncelleme' },
+    { id: 'wk12', week: 12, phase: 'Faz 2', startDate: '08.03.2027', mat: 'İlk 12 + Mat hata kapatma', prob: 'Karma 345 seti', geo: 'Üçgen/Dörtgen/Analitik karma (345)', tr: 'Türkçe branş + yanlış defteri', fen: 'Fiz: Fizik karma set • Kim: Kimya karma + yanlış defteri • Biy: Biyoloji karma + yanlış defteri • Cmt sabah: mini Fen testi', sos: 'Tar: XX. yy Başı + I. Dünya Savaşı • Coğ: Türkiye Nüfus-Ekonomi-Bölgeler • Din: Kur’an’da Temel Kavramlar & Yaşayan Dinler', exitRule: 'Yanlış defteri sıfırlama' },
+
+    // FAZ 3: KRİTİK KAPANIŞ (13–18. Hafta)
+    { id: 'wk13', week: 13, phase: 'Faz 3', startDate: '15.03.2027', mat: 'Polinom, 2. Derece Denklem/Eşitsizlik', prob: 'Hata çıkan problem tipi (345)', geo: 'Üçgende Alan/Benzerlik açık set (345)', tr: 'Yazım-Noktalama yanlış tamiri', fen: 'Fiz: Mekanik tamir • Kim: Atom-Periyodik-Bağ tamir • Biy: Hücre-Bileşenler tamir', sos: 'Tar: Milli Mücadele: Hazırlık • Coğ: Doğal Afetler • Fels: Mantık', exitRule: '2. katman + 2 test' },
+    { id: 'wk14', week: 14, phase: 'Faz 3', startDate: '22.03.2027', mat: 'Permütasyon, Kombinasyon, Olasılık', prob: 'Sayı-Kesir hızlı set (345)', geo: 'Dörtgenler & Çokgenler açık set (345)', tr: 'Sözcükte Yapı/Fiilimsiler açık set', fen: 'Fiz: Isı + Basınç tamir • Kim: Mol & Tepkimeler tamir • Biy: Madde Geçişi + Sınıflandırma tamir', sos: 'Tar: Milli Mücadele: Cepheler + Lozan • Coğ: Çevre ve Toplum + Türkiye Bölgeleri • Din: Din yanlış defteri', exitRule: 'Kural + işlem ayrımı' },
+    { id: 'wk15', week: 15, phase: 'Faz 3', startDate: '29.03.2027', mat: 'Fonksiyon & Grafik karma set', prob: 'Yüzde/Kâr-Zarar tamir (345)', geo: 'Çember-Daire yanlış tamiri (345)', tr: 'Cümle Ögeleri & Anlatım Bozukluğu', fen: 'Fiz: Elektrik & Manyetizma tamir • Kim: Karışımlar & Asit-Baz tamir • Biy: Hücre Bölünmesi & Kalıtım tamir', sos: 'Tar: Atatürk İnkılapları • Coğ: Dünya + Türkiye harita turu • Fels: Felsefe yanlış defteri', exitRule: 'Yanlışların tamamını çöz' },
+    { id: 'wk16', week: 16, phase: 'Faz 3', startDate: '05.04.2027', mat: 'En çok boş bırakılan 2 konu', prob: 'Sayı/Kesir/Yaş tamir (345)', geo: 'Katı Cisimler (345)', tr: 'Paragrafta Yardımcı Düşünce/Yapı', fen: 'Fiz: Optik tamir • Kim: Maddenin Halleri tamir • Biy: Kalıtım soru tipleri', sos: 'Tar: Atatürk İlkeleri + Dış Politika • Coğ: Coğrafya karma set • Din: Din karma', exitRule: 'Not + 2 test' },
+    { id: 'wk17', week: 17, phase: 'Faz 3', startDate: '12.04.2027', mat: 'Zamanlı karma matematik testi', prob: 'Karışım/Hareket tamir (345)', geo: 'Analitik Geometri (345)', tr: 'Anlam bilgisi tamir + Paragraf', fen: 'Fiz: Dalgalar tamir • Kim: Kimya karma (zamanlı) • Biy: Ekoloji tamir', sos: 'Tar: Çağdaş Dünya (II. Dünya Savaşı-Soğuk Savaş) • Coğ: Coğrafya karma (zamanlı) • Fels: Felsefe karma', exitRule: 'Süre kaybı notu' },
+    { id: 'wk18', week: 18, phase: 'Faz 3', startDate: '19.04.2027', mat: 'Fonksiyon/Grafik tamir', prob: 'Hareket & Grafik (345)', geo: 'İlk 12 + Geo mini deneme (345)', tr: 'Paragraf hız/çeldirici kampı', fen: 'Fiz: Fizik karma (zamanlı) • Kim: Kimya Her Yerde + karma tamir • Biy: Biyoloji karma (zamanlı)', sos: 'Tar: Tarih karma set (zamanlı) • Coğ: Zayıf Coğrafya ünitesi • Din: Zayıf Din başlığı', exitRule: 'Süre baskısız 1 tam tur' },
+
+    // FAZ 4: TAMİR & SABİTLEME (19–22. Hafta)
+    { id: 'wk19', week: 19, phase: 'Faz 4', startDate: '26.04.2027', mat: 'Matematik branş (zamanlı)', prob: 'Karma 345 zamanlı set', geo: 'Çıkmış mantığı Geo seti (345)', tr: 'Dil bilgisi karma tarama', fen: 'Fiz: En zayıf 2 Fizik başlığı • Kim: Zayıf Kimya başlığı • Biy: Zayıf Biyoloji başlığı', sos: 'Tar: Zayıf 2 Tarih ünitesi • Coğ: Coğrafya hata kartları • Fels: Zayıf Felsefe başlığı', exitRule: 'Yeni konu açma azalt' },
+    { id: 'wk20', week: 20, phase: 'Faz 4', startDate: '03.05.2027', mat: 'En çok yanlış çıkan 3 konu', prob: 'Zayıf problem başlığı (345)', geo: 'En zayıf 2 Geo başlığı (345)', tr: 'Türkçe branş + süre kontrolü', fen: 'Fiz: Fizik hata kartları • Kim: Kimya hata kartları • Biy: Biyoloji hata kartları', sos: 'Tar: Tarih hata kartları • Coğ: Harita son tur • Din: Din kartları', exitRule: 'Hata kartlarını yenile' },
+    { id: 'wk21', week: 21, phase: 'Faz 4', startDate: '10.05.2027', mat: 'Genel Mat hata defteri', prob: 'Genel Prob hata defteri (345)', geo: 'Genel Geo hata defteri (345)', tr: 'Paragraf + Dil Bilgisi son tarama', fen: 'Fiz: Fizik kritik kartlar • Kim: Kimya kritik kartlar • Biy: Biyoloji kritik kartlar', sos: 'Tar: Tarih kronoloji kartları • Coğ: Coğrafya kritik kartlar • Fels: Felsefe kartları', exitRule: 'Eksik kalmayan notlar' },
+    { id: 'wk22', week: 22, phase: 'Faz 4', startDate: '17.05.2027', mat: 'Son konu kapanış (yeni video yok)', prob: 'Zayıf 2 başlık (345)', geo: 'Eksik başlık kapanış (345)', tr: 'Son branş + hata defteri kilidi', fen: 'Fiz: Fizik hata defteri kilidi • Kim: Kimya hata defteri kilidi • Biy: Biyoloji hata defteri kilidi • Cmt sabah: mini Fen testi', sos: 'Tar: Tarih hata defteri kilidi • Coğ: Coğrafya hata defteri kilidi • Din: Din yanlışları', exitRule: 'Yeni konu açma durur' },
+
+    // FAZ 5: DENEME ODAĞI (23–26. Hafta)
+    { id: 'wk23', week: 23, phase: 'Faz 5', startDate: '24.05.2027', mat: 'Haftada 2 genel TYT + analiz (2. deneme: Çarşamba, Blok 1–2 yerine)', prob: 'Deneme yanlışından 345 tamir', geo: 'Deneme yanlışından 345 tamir', tr: 'Süre ve çeldirici kontrolü', fen: 'Fiz: Yanlış çıkan 1–2 Fizik başlığı • Kim: Yanlış çıkan 1–2 Kimya başlığı • Biy: Yanlış çıkan 1–2 Biyoloji başlığı', sos: 'Tar: Yanlış çıkan 1–2 Tarih ünitesi • Coğ: Yanlış çıkan 1–2 Coğrafya ünitesi • Fels: Felsefe yanlışları', exitRule: 'Tam analiz + uyku' },
+    { id: 'wk24', week: 24, phase: 'Faz 5', startDate: '31.05.2027', mat: 'Haftada 2 genel TYT + analiz (2. deneme: Çarşamba, Blok 1–2 yerine)', prob: 'Deneme yanlışından 345 tamir', geo: 'Deneme yanlışından 345 tamir', tr: 'Türkçe branş + dikkat kontrolü', fen: 'Fiz: Fizik kritik kartlar • Kim: Kimya kartları • Biy: Biyoloji kartları', sos: 'Tar: Tarih kartları • Coğ: Harita kartları • Din: Din kartları', exitRule: 'Sadece hata onarımı' },
+    { id: 'wk25', week: 25, phase: 'Faz 5', startDate: '07.06.2027', mat: 'Nokta atışı 30 dk tamir', prob: 'Seçme 345 tamir soruları', geo: 'Seçme 345 tamir soruları', tr: 'Paragraf ritmi (kısa)', fen: 'Fiz: Düşük netli 1 Fizik başlığı • Kim: Düşük netli 1 Kimya başlığı • Biy: Düşük netli 1 Biyoloji başlığı', sos: 'Tar: Düşük netli 1 Tarih ünitesi • Coğ: Düşük netli 1 Coğrafya ünitesi • Fels: Felsefe kartları', exitRule: 'Yeni kaynak yok' },
+    { id: 'wk26', week: 26, phase: 'Faz 5', startDate: '14.06.2027', mat: 'Hata defteri', prob: 'Seçme 345 tamir soruları', geo: 'Seçme 345 tamir soruları', tr: 'Pzt: son genel TYT simülasyon • Cuma: hafif tekrar', fen: 'Fiz: Fizik kartları • Kim: Kimya kartları • Biy: Biyoloji kartları', sos: 'Tar: Tarih kartları • Coğ: Harita/kavram son kontrol • Din: Din kartları', exitRule: 'Cmt 19.06 TYT • sınav öncesi uyku' }
+  ];
+
+  const INITIAL_DAILY = [
+    { id: 'd1', date: '14.12.2026', day: 'Pzt', place: 'Okul etüdü', subject: 'Dil bilgisi', topic: 'Ses bilgisi konu ve soru', target: '30', actual: '50', wrong: '24 (6Y)' },
+    { id: 'd2', date: '14.12.2026', day: 'Pzt', place: 'Okul etüdü', subject: 'Matematik', topic: 'Köklü sayılarda sıralama. Konu pekiştirme 8 soru çözüldü, kazanım/ÖSYM testleri salıya bırakıldı.', target: '60', actual: '35', wrong: '8 (kontrollü)' },
+    { id: 'd3', date: '14.12.2026', day: 'Pzt', place: 'Ev', subject: 'Fizik', topic: 'Hareket konu testleri çözüldü, karma testler sonraki güne bırakıldı.', target: '70', actual: '30', wrong: '16 (kontrollü)' },
+    { id: 'd4', date: '14.12.2026', day: 'Pzt', place: 'Ev', subject: 'Kimya', topic: 'Kimya biliminin kalan testleri çözüldü, yeni konuya sonraki blokta başlanacak.', target: '60', actual: '50', wrong: '40 (kontrollü)' }
+  ];
+
+  const INITIAL_EXAMS = [
+    { id: 'e1', date: '15.11.2026', type: 'Genel TYT', subject: 'Tüm dersler', right: 50, wrong: 21, blank: 49, duration: 165, missing: 'Mat 32B, Fen 12B, Türkçe 5B', careless: 'Türkçe 8Y, Sosyal 7Y | Mat/Fen yetiştirme', action: 'İlk deneme kaydı' },
+    { id: 'e2', date: '21.11.2026', type: 'Genel TYT', subject: 'Tüm dersler', right: 46, wrong: 21, blank: 53, duration: 165, missing: 'Mat 32B, Fen 17B', careless: 'Türkçe 9Y, Sosyal 8Y | Mat/Fen boş bırakma', action: 'Fen ve Sosyal kavram tekrarı' },
+    { id: 'e3', date: '28.11.2026', type: 'Genel TYT', subject: 'Tüm dersler', right: 52, wrong: 24, blank: 43, duration: 165, missing: 'Mat 24B, Fen 18B (Başlangıç kaydı)', careless: 'Türkçe 10Y, Sosyal 7Y, Mat 7Y | Fen süre baskısı', action: 'Matematik/fen temelini güçlendir' },
+    { id: 'e4', date: '06.12.2026', type: 'Genel TYT', subject: 'Tüm dersler', right: 72, wrong: 15, blank: 33, duration: 165, easy: true, missing: 'Hız ve Renk yeşil (kolay/giriş) denemesi; Biyoloji 0D, Mat 20B', careless: 'Türkçe 6Y, Mat 5Y, Kimya 2Y | Süre/dikkat dengesi iyi', action: 'Kolay deneme zirvesine aldanma; diğer 4 deneme (~44,19 net) gerçekçi tablo' },
+    { id: 'e5', date: '12.12.2026', type: 'Genel TYT', subject: 'Tüm dersler', right: 51, wrong: 23, blank: 46, duration: 165, nets: { tr: 24.25, sos: 12.5, mat: 7, fen: 1.5 }, missing: 'Fen komple (1,50 net), Mat ilk 12/problemler/geo (7,00 net), Felsefe (2D 3Y)', careless: 'Türkçe 11Y (acele/kararsızlık), Felsefe 3Y, Mat 4Y', action: '183 günlük pencere: 345 Geo & Prob, Fen not + analiz, 26 haftalık yol haritası' }
+  ];
+
+  const TEMPO_DATA = [
+    { day: 'Pazartesi', school: 'Paragraf + Biyoloji (etüt)', home: 'Blok 1: Matematik • Blok 2: Geometri 345 (1/2)', target: '~4 sa 15 dk' },
+    { day: 'Salı', school: 'Problem Rutini (345)', home: 'Blok 1: Fizik • Blok 2: Dil Bilgisi + Matematik Tekrarı', target: '~3 sa 15 dk' },
+    { day: 'Çarşamba', school: 'Paragraf + Mat Etüdü / Türkçe Branş (2 haftada 1)', home: 'Blok 1: Problemler 345 • Blok 2: Tarih', target: '~4 sa 00 dk' },
+    { day: 'Perşembe', school: 'Problem Rutini (345)', home: 'Blok 1: Matematik • Blok 2: Geometri 345 (2/2)', target: '~3 sa 15 dk' },
+    { day: 'Cuma', school: 'Paragraf + Problem Rutini (345)', home: 'Blok 1: Kimya • Blok 2: Coğrafya & Harita', target: '~3 sa 30 dk' },
+    { day: 'Cumartesi', school: 'Hafta Sonu (Ev)', home: 'Paragraf + Fen Not Tekrarı + Matematik + Problemler 345 + Sosyal Branş', target: '~4 sa 45 dk' },
+    { day: 'Pazar', school: 'Rutin Yok (Deneme Günü)', home: 'Genel TYT Deneme (165 dk) + Analiz + Felsefe/Din & Fen Kartları', target: '~5 sa 00 dk' },
+    { day: 'Haftalık Toplam', school: 'Deneme Günü Hariç Rutinli', home: 'Mat 3 + 1 tekrar • Geo 345 (2) • Prob 345 (2) • Fen 3 + not tekrarı • Felsefe/Din 1', target: '~28 Sa' }
+  ];
+
+  const STORAGE_KEY = 'design_by_cengiz_tyt_2027_v8_clean';
+  const PLAN_VERSION = '2026-12-18-v5';
+  const WINDOW_START = new Date('2026-12-21T00:00:00');
+  const WINDOW_END = new Date('2027-06-19T10:15:00');
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  function mondayStamp(d = new Date()) {
+    const x = new Date(d);
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+    return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+  }
+
+  function defaultState() {
+    return {
+      weekly: clone(DEFAULT_WEEKLY),
+      topics: clone(DEFAULT_TOPICS),
+      resources: clone(DEFAULT_RESOURCES),
+      roadmap: clone(DEFAULT_ROADMAP),
+      weeklyDone: {},
+      topicsDone: {},
+      roadmapDone: {},
+      dailyLogs: clone(INITIAL_DAILY),
+      exams: clone(INITIAL_EXAMS),
+      selectedDashDay: getTodayTurkish(),
+      planVersion: PLAN_VERSION,
+      weekStamp: mondayStamp()
+    };
+  }
+
+  function migrateExams(list) {
+    return list.map(ex => {
+      const init = INITIAL_EXAMS.find(i => i.id === ex.id);
+      if (!init) return ex;
+      const out = { ...ex };
+      if (init.nets && !out.nets) out.nets = init.nets;
+      if (init.easy && out.easy === undefined) out.easy = init.easy;
+      return out;
+    });
+  }
+
+  function loadState() {
+    let st = null;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        st = Object.assign(defaultState(), parsed);
+        st.weeklyDone = parsed.weeklyDone || {};
+        st.topicsDone = parsed.topicsDone || {};
+        st.roadmapDone = parsed.roadmapDone || {};
+        st.roadmap = Array.isArray(parsed.roadmap) && parsed.roadmap.length ? parsed.roadmap : clone(DEFAULT_ROADMAP);
+        st.exams = migrateExams(parsed.exams || clone(INITIAL_EXAMS));
+        st.planVersion = parsed.planVersion || null;
+        st.weekStamp = parsed.weekStamp || null;
+      }
+    } catch (e) { console.error(e); }
+    if (!st) return defaultState();
+
+    if (st.planVersion !== PLAN_VERSION) {
+      st.weekly = clone(DEFAULT_WEEKLY);
+      st.resources = clone(DEFAULT_RESOURCES);
+      st.topics = clone(DEFAULT_TOPICS);
+      st.roadmap = clone(DEFAULT_ROADMAP);
+      st.weeklyDone = {};
+      st.planVersion = PLAN_VERSION;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+    }
+    if (st.weekStamp !== mondayStamp()) {
+      st.weeklyDone = {};
+      st.weekStamp = mondayStamp();
+    }
+    return st;
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) { console.error(e); }
+    renderAll();
+  }
+
+  function getTodayTurkish() {
+    const map = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+    return map[new Date().getDay()] || 'Pazartesi';
+  }
+
+  function formatMinuteCountdown(diffMs) {
+    const totalMinutes = Math.max(0, Math.floor(diffMs / 60000));
+    const days = Math.floor(totalMinutes / (60 * 24));
+    const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
+    const mins = totalMinutes % 60;
+    const secs = Math.max(0, Math.floor((diffMs % 60000) / 1000));
+    return { totalMinutes, days, hours, mins, secs };
+  }
+
+  function updateCountdown() {
+    const now = new Date();
+    const pill = document.getElementById('countdownPill');
+    if (!pill) return;
+    if (now < WINDOW_START) {
+      const t = formatMinuteCountdown(WINDOW_START - now);
+      pill.textContent = `⏳ Başlangıca ${t.totalMinutes.toLocaleString('tr-TR')} dk (${t.days}g ${t.hours}s ${t.mins}dk ${String(t.secs).padStart(2, '0')}sn)`;
+      return;
+    }
+    const diff = WINDOW_END - now;
+    if (diff > 0) {
+      const t = formatMinuteCountdown(diff);
+      pill.textContent = `⏳ Sınava ${t.totalMinutes.toLocaleString('tr-TR')} dk (${t.days}g ${t.hours}s ${t.mins}dk ${String(t.secs).padStart(2, '0')}sn)`;
+    } else {
+      pill.textContent = '🎯 Pencere Tamamlandı!';
+    }
+  }
+
+  function switchTab(tabId, btnEl) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    btnEl.classList.add('active');
+  }
+
+  function toggleWeekly(id) {
+    state.weeklyDone[id] = !state.weeklyDone[id];
+    saveState();
+  }
+
+  function resetWeeklyChecks() {
+    if (confirm('Haftalık blok işaretlerinin tamamı sıfırlansın mı?')) {
+      state.weeklyDone = {};
+      saveState();
+    }
+  }
+
+  function restoreDefaultWeekly() {
+    if (confirm('Haftalık program varsayılan haline döndürülsün mü? Kendi eklediğiniz bloklar silinir.')) {
+      state.weekly = clone(DEFAULT_WEEKLY);
+      state.weeklyDone = {};
+      state.planVersion = PLAN_VERSION;
+      saveState();
+    }
+  }
+
+  function restoreDefaultTopics() {
+    if (confirm('Konu listesi varsayılan haline döndürülsün mü?')) {
+      state.topics = clone(DEFAULT_TOPICS);
+      saveState();
+    }
+  }
+
+  function restoreDefaultResources() {
+    if (confirm('Kamp & Kaynaklar listesi varsayılan haline döndürülsün mü?')) {
+      state.resources = clone(DEFAULT_RESOURCES);
+      saveState();
+    }
+  }
+
+  function restoreDefaultRoadmap() {
+    if (confirm('26 haftalık Konu Yol Haritası ve işaretleri varsayılana dönsün mü?')) {
+      state.roadmap = clone(DEFAULT_ROADMAP);
+      state.roadmapDone = {};
+      saveState();
+    }
+  }
+
+  function toggleTopic(id) {
+    state.topicsDone[id] = !state.topicsDone[id];
+    saveState();
+  }
+
+  function toggleRoadmapWeek(id) {
+    state.roadmapDone = state.roadmapDone || {};
+    state.roadmapDone[id] = !state.roadmapDone[id];
+    saveState();
+  }
+
+  let roadmapPhaseFilter = 'Tümü';
+  function setRoadmapPhaseFilter(phase) {
+    roadmapPhaseFilter = phase;
+    renderRoadmap();
+  }
+
+  function selectDashDay(day) {
+    state.selectedDashDay = day;
+    saveState();
+  }
+
+  function deleteWeeklyBlock(id) {
+    if (confirm('Bu blok silinsin mi?')) {
+      state.weekly = state.weekly.filter(x => x.id !== id);
+      delete state.weeklyDone[id];
+      saveState();
+    }
+  }
+
+  function deleteTopicItem(id) {
+    if (confirm('Bu konu silinsin mi?')) {
+      state.topics = state.topics.filter(x => x.id !== id);
+      delete state.topicsDone[id];
+      saveState();
+    }
+  }
+
+  function deleteResourceItem(id) {
+    if (confirm('Bu kaynak silinsin mi?')) {
+      state.resources = state.resources.filter(x => x.id !== id);
+      saveState();
+    }
+  }
+
+  let modalContext = { mode: null, id: null };
+
+  function openModal(title, fieldsHtml, mode, id = null) {
+    modalContext = { mode, id };
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalFields').innerHTML = fieldsHtml;
+    document.getElementById('editModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('editModal').classList.remove('open');
+    modalContext = { mode: null, id: null };
+  }
+
+  function escapeAttr(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function weeklyFieldsHtml(item = {}) {
+    const dayOptions = DAYS.map(d => `<option value="${d}" ${item.day === d ? 'selected' : ''}>${d}</option>`).join('');
+    return `
+      <div class="modal-field"><label>Gün</label><select class="select" id="mf_day">${dayOptions}</select></div>
+      <div class="modal-field"><label>Blok Etiketi</label><input class="input" id="mf_block" value="${escapeAttr(item.block || 'Blok 1')}" required /></div>
+      <div class="modal-field"><label>Yer</label><input class="input" id="mf_place" value="${escapeAttr(item.place || 'Ev')}" required /></div>
+      <div class="modal-field"><label>Görev Başlığı</label><input class="input" id="mf_task" value="${escapeAttr(item.task || '')}" required /></div>
+      <div class="modal-field"><label>Hedef / Süre</label><input class="input" id="mf_target" value="${escapeAttr(item.target || '~75 dk')}" /></div>
+      <div class="modal-field"><label>Açıklama</label><input class="input" id="mf_desc" value="${escapeAttr(item.desc || '')}" /></div>
+    `;
+  }
+
+  function openAddWeeklyModal() { openModal('➕ Yeni Haftalık Blok Ekle', weeklyFieldsHtml({ day: state.selectedDashDay }), 'add_weekly'); }
+  function openEditWeeklyModal(id) {
+    const item = state.weekly.find(x => x.id === id);
+    if (item) openModal('✏️ Haftalık Bloğu Düzenle', weeklyFieldsHtml(item), 'edit_weekly', id);
+  }
+
+  function topicFieldsHtml(item = {}) {
+    return `
+      <div class="modal-field"><label>Ders</label><input class="input" id="mf_subject" value="${escapeAttr(item.subject || '')}" required /></div>
+      <div class="modal-field"><label>Konu / Alt Başlık</label><input class="input" id="mf_topic" value="${escapeAttr(item.topic || '')}" required /></div>
+      <div class="modal-field"><label>Öncelik</label>
+        <select class="select" id="mf_priority">
+          <option value="Çok yüksek" ${item.priority === 'Çok yüksek' ? 'selected' : ''}>Çok yüksek</option>
+          <option value="Yüksek" ${item.priority === 'Yüksek' ? 'selected' : ''}>Yüksek</option>
+          <option value="Dengeli" ${item.priority === 'Dengeli' ? 'selected' : ''}>Dengeli</option>
+          <option value="Orta" ${item.priority === 'Orta' ? 'selected' : ''}>Orta</option>
+        </select>
+      </div>
+      <div class="modal-field"><label>Kaynak ve Kamp Notu</label><input class="input" id="mf_note" value="${escapeAttr(item.note || '')}" /></div>
+    `;
+  }
+
+  function openAddTopicModal() { openModal('➕ Yeni Konu Ekle', topicFieldsHtml(), 'add_topic'); }
+  function openEditTopicModal(id) {
+    const item = state.topics.find(x => x.id === id);
+    if (item) openModal('✏️ Konuyu Düzenle', topicFieldsHtml(item), 'edit_topic', id);
+  }
+
+  function resourceFieldsHtml(item = {}) {
+    return `
+      <div class="modal-field"><label>Ders</label><input class="input" id="mf_subject" value="${escapeAttr(item.subject || '')}" required /></div>
+      <div class="modal-field"><label>Kamp / Oynatma Listesi</label><input class="input" id="mf_teacher" value="${escapeAttr(item.teacher || '')}" required /></div>
+      <div class="modal-field"><label>Kitap / Kaynak</label><input class="input" id="mf_book" value="${escapeAttr(item.book || '')}" /></div>
+      <div class="modal-field"><label>Programda Kullanım</label><input class="input" id="mf_usage" value="${escapeAttr(item.usage || '')}" /></div>
+      <div class="modal-field"><label>YouTube Arama Kelimesi</label><input class="input" id="mf_query" value="${escapeAttr(item.query || '')}" /></div>
+    `;
+  }
+
+  function openAddResourceModal() { openModal('➕ Yeni Kaynak Ekle', resourceFieldsHtml(), 'add_resource'); }
+  function openEditResourceModal(id) {
+    const item = state.resources.find(x => x.id === id);
+    if (item) openModal('✏️ Kaynağı Düzenle', resourceFieldsHtml(item), 'edit_resource', id);
+  }
+
+  function saveModalForm(e) {
+    e.preventDefault();
+    const { mode, id } = modalContext;
+    if (mode === 'add_weekly') {
+      state.weekly.push({
+        id: 'w_' + Date.now(),
+        day: document.getElementById('mf_day').value,
+        block: document.getElementById('mf_block').value.trim(),
+        place: document.getElementById('mf_place').value.trim(),
+        task: document.getElementById('mf_task').value.trim(),
+        target: document.getElementById('mf_target').value.trim(),
+        desc: document.getElementById('mf_desc').value.trim()
+      });
+    } else if (mode === 'edit_weekly') {
+      const idx = state.weekly.findIndex(x => x.id === id);
+      if (idx > -1) state.weekly[idx] = { ...state.weekly[idx], day: document.getElementById('mf_day').value, block: document.getElementById('mf_block').value.trim(), place: document.getElementById('mf_place').value.trim(), task: document.getElementById('mf_task').value.trim(), target: document.getElementById('mf_target').value.trim(), desc: document.getElementById('mf_desc').value.trim() };
+    } else if (mode === 'add_topic') {
+      state.topics.push({ id: 't_' + Date.now(), subject: document.getElementById('mf_subject').value.trim(), topic: document.getElementById('mf_topic').value.trim(), priority: document.getElementById('mf_priority').value, note: document.getElementById('mf_note').value.trim() });
+    } else if (mode === 'edit_topic') {
+      const idx = state.topics.findIndex(x => x.id === id);
+      if (idx > -1) state.topics[idx] = { ...state.topics[idx], subject: document.getElementById('mf_subject').value.trim(), topic: document.getElementById('mf_topic').value.trim(), priority: document.getElementById('mf_priority').value, note: document.getElementById('mf_note').value.trim() };
+    } else if (mode === 'add_resource') {
+      state.resources.push({ id: 'r_' + Date.now(), subject: document.getElementById('mf_subject').value.trim(), teacher: document.getElementById('mf_teacher').value.trim(), book: document.getElementById('mf_book').value.trim(), usage: document.getElementById('mf_usage').value.trim(), query: document.getElementById('mf_query').value.trim() || document.getElementById('mf_teacher').value.trim() });
+    } else if (mode === 'edit_resource') {
+      const idx = state.resources.findIndex(x => x.id === id);
+      if (idx > -1) state.resources[idx] = { ...state.resources[idx], subject: document.getElementById('mf_subject').value.trim(), teacher: document.getElementById('mf_teacher').value.trim(), book: document.getElementById('mf_book').value.trim(), usage: document.getElementById('mf_usage').value.trim(), query: document.getElementById('mf_query').value.trim() || document.getElementById('mf_teacher').value.trim() };
+    }
+    closeModal();
+    saveState();
+  }
+
+  function addDailyLog(e) {
+    e.preventDefault();
+    state.dailyLogs.unshift({
+      id: 'd_' + Date.now(),
+      date: document.getElementById('logDate').value.trim(),
+      day: document.getElementById('logDay').value,
+      place: document.getElementById('logPlace').value,
+      subject: document.getElementById('logSubject').value.trim(),
+      topic: document.getElementById('logTopic').value.trim(),
+      target: document.getElementById('logTarget').value || '-',
+      actual: document.getElementById('logActual').value || '-',
+      wrong: document.getElementById('logWrong').value || '0'
+    });
+    e.target.reset();
+    saveState();
+  }
+
+  function deleteDailyLog(id) {
+    state.dailyLogs = state.dailyLogs.filter(x => x.id !== id);
+    saveState();
+  }
+
+  function readNetInputs() {
+    const ids = { tr: 'exNetTr', sos: 'exNetSos', mat: 'exNetMat', fen: 'exNetFen' };
+    const out = {};
+    let any = false;
+    for (const k in ids) {
+      const v = document.getElementById(ids[k]).value;
+      if (v !== '') { out[k] = Number(v); any = true; }
+    }
+    return any ? out : undefined;
+  }
+
+  function addExamLog(e) {
+    e.preventDefault();
+    state.exams.push({
+      id: 'e_' + Date.now(),
+      date: document.getElementById('exDate').value.trim(),
+      type: document.getElementById('exType').value,
+      subject: document.getElementById('exSubject').value.trim(),
+      right: Number(document.getElementById('exRight').value) || 0,
+      wrong: Number(document.getElementById('exWrong').value) || 0,
+      blank: Number(document.getElementById('exBlank').value) || 0,
+      duration: Number(document.getElementById('exDuration').value) || 165,
+      easy: document.getElementById('exEasy').checked,
+      nets: readNetInputs(),
+      missing: document.getElementById('exMissing').value.trim() || '-',
+      careless: document.getElementById('exCareless').value.trim() || '-',
+      action: document.getElementById('exAction').value.trim() || '-'
+    });
+    e.target.reset();
+    saveState();
+  }
+
+  function deleteExamLog(id) {
+    state.exams = state.exams.filter(x => x.id !== id);
+    saveState();
+  }
+
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'TYT_2027_Yedek_' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (parsed && typeof parsed === 'object') {
+          state = Object.assign(loadState(), parsed);
+          if (!Array.isArray(state.roadmap) || !state.roadmap.length) state.roadmap = clone(DEFAULT_ROADMAP);
+          state.roadmapDone = parsed.roadmapDone || {};
+          saveState();
+          alert('Yedek başarıyla yüklendi!');
+        }
+      } catch (err) {
+        alert('Geçersiz yedek dosyası.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function esc(v) {
+    return String(v === undefined || v === null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmt(n) { return n.toFixed(2).replace('.', ','); }
+  function examNet(ex) { return ex.right - ex.wrong / 4; }
+  function parseTRDate(str) {
+    const m = String(str).match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+    return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() : 0;
+  }
+  const DAY_SHORT = { 'Pazartesi': 'Pzt', 'Salı': 'Sal', 'Çarşamba': 'Çar', 'Perşembe': 'Per', 'Cuma': 'Cum', 'Cumartesi': 'Cmt', 'Pazar': 'Paz' };
+
+  function volumeText(keys) {
+    const hits = state.weekly.filter(w => keys.some(k => (w.task || '').toLowerCase().includes(k)));
+    if (!hits.length) return 'Planda yok';
+    const days = DAYS.filter(d => hits.some(h => h.day === d)).map(d => DAY_SHORT[d]);
+    return `${hits.length} oturum: ${days.join(' • ')}`;
+  }
+
+  function renderVolumes() {
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    set('vol_mat', volumeText(['matematik']));
+    set('vol_geo', volumeText(['geometri']));
+    set('vol_prob', volumeText(['problem']));
+    const daysOf = keys => {
+      const hits = state.weekly.filter(w => keys.some(k => (w.task || '').toLowerCase().includes(k)));
+      const days = DAYS.filter(d => hits.some(h => h.day === d)).map(d => DAY_SHORT[d]);
+      return days.length ? days.join(', ') : '-';
+    };
+    set('vol_fen', `Fizik: ${daysOf(['fizik'])} • Kimya: ${daysOf(['kimya'])} • Biyoloji: ${daysOf(['biyoloji'])} • Not tekrarı: ${daysOf(['fen not'])}`);
+    set('vol_tr', volumeText(['paragraf', 'dil bilgisi', 'türkçe']));
+    set('vol_sos', volumeText(['tarih', 'coğrafya', 'sosyal', 'felsefe']));
+    set('vol_deneme', 'Pazar 10:15 (165 dk) + Analiz');
+  }
+
+  const NET_DEFS = [
+    { k: 'tr', label: 'Türkçe', sub: 'Paragraf + Dil Bilgisi', max: 40, color: 'var(--accent-secondary)' },
+    { k: 'sos', label: 'Sosyal Bilimler', sub: 'Tarih + Coğrafya + Felsefe/Din', max: 20, color: 'var(--accent-emerald)' },
+    { k: 'mat', label: 'Matematik (Mat + Problem + Geo)', sub: 'Ana yüklenme', max: 40, color: 'var(--accent-amber)' },
+    { k: 'fen', label: 'Fen Bilimleri', sub: 'Fizik • Kimya • Biyoloji', max: 20, color: 'var(--accent-rose)' }
+  ];
+
+  function renderSubjectNets() {
+    const box = document.getElementById('subjectNets');
+    const gapText = document.getElementById('strategyGapText');
+    const withNets = state.exams
+      .filter(e => e.type === 'Genel TYT' && e.nets)
+      .sort((a, b) => parseTRDate(a.date) - parseTRDate(b.date));
+    if (!withNets.length) {
+      box.innerHTML = '<p style="color:var(--text-muted); font-size:13px; margin-bottom:14px;">Ders bazlı net için Deneme Analizi sekmesinde denemeye ders netlerini gir.</p>';
+      gapText.textContent = 'Ders bazlı net girilince burada en büyük net açığı sıralanır.';
+      return;
+    }
+    const last = withNets[withNets.length - 1];
+    const prev = withNets.length > 1 ? withNets[withNets.length - 2] : null;
+    box.innerHTML = `<div class="stat-sub" style="margin-bottom:10px;">Kaynak: ${esc(last.date)} Genel TYT</div>` + NET_DEFS.map((d, i) => {
+      const v = last.nets[d.k];
+      if (v === undefined) return '';
+      const pv = prev && prev.nets[d.k] !== undefined ? v - prev.nets[d.k] : null;
+      const delta = pv === null ? '' : ` <span style="color:var(--text-dim); font-weight:400;">(${pv >= 0 ? '+' : ''}${fmt(pv)})</span>`;
+      const pct = Math.max(0, Math.min(100, (v / d.max) * 100));
+      return `
+        <div class="net-bar-row" ${i === NET_DEFS.length - 1 ? 'style="margin-bottom:18px;"' : ''}>
+          <div class="net-bar-header"><span>${esc(d.label)} <span style="color:var(--text-dim);">• ${esc(d.sub)}</span></span><strong>${fmt(v)} / ${d.max}${delta}</strong></div>
+          <div class="progress-wrap"><div class="progress-bar" style="width:${pct.toFixed(1)}%; background:${d.color};"></div></div>
+        </div>`;
+    }).join('');
+
+    const gaps = NET_DEFS.filter(d => last.nets[d.k] !== undefined)
+      .map(d => ({ label: d.label.split(' (')[0], loss: d.max - last.nets[d.k], got: last.nets[d.k], max: d.max }))
+      .sort((a, b) => b.loss - a.loss);
+    gapText.innerHTML = 'Kaçan net sıralaması: ' + gaps.map(g => `<strong style="display:inline; color:#e0f2fe;">${esc(g.label)}</strong> ${fmt(g.loss)}`).join(' &gt; ') +
+      '. Plan ağırlığı bu sıraya göre verildi; en hızlı net artışı Fen (düşük tabandan) ve Matematik temelinden gelir.';
+  }
+
+  function renderRoadmap() {
+    const tbody = document.getElementById('roadmapTableBody');
+    const label = document.getElementById('roadmapCounterLabel');
+    if (!tbody || !label) return;
+    const list = Array.isArray(state.roadmap) ? state.roadmap : DEFAULT_ROADMAP;
+    const doneMap = state.roadmapDone || {};
+    const doneCount = list.filter(w => doneMap[w.id]).length;
+    label.textContent = `${doneCount} / ${list.length} hafta tamamlandı`;
+
+    const rows = list.filter(w => {
+      if (roadmapPhaseFilter === 'Tümü') return true;
+      if (roadmapPhaseFilter === 'Faz 1-2') return w.phase === 'Faz 1' || w.phase === 'Faz 2';
+      if (roadmapPhaseFilter === 'Faz 3-4') return w.phase === 'Faz 3' || w.phase === 'Faz 4';
+      return w.phase === roadmapPhaseFilter;
+    });
+
+    tbody.innerHTML = rows.map(w => {
+      const done = !!doneMap[w.id];
+      return `
+        <tr style="${done ? 'opacity:0.58;' : ''}">
+          <td><button class="custom-check ${done ? 'checked' : ''}" onclick="toggleRoadmapWeek('${w.id}')">${done ? '✓' : ''}</button></td>
+          <td style="white-space:nowrap;"><strong>${w.week}. Hafta</strong><br><span style="color:var(--text-dim); font-size:11.5px;">${esc(w.startDate)}</span></td>
+          <td><span class="badge badge-low">${esc(w.phase)}</span></td>
+          <td>${esc(w.mat)}<br><span style="color:var(--text-muted); font-size:12px;">${esc(w.prob)}</span></td>
+          <td>${esc(w.geo)}</td>
+          <td>${esc(w.tr)}</td>
+          <td>${esc(w.fen)}</td>
+          <td>${esc(w.sos)}</td>
+          <td style="color:var(--text-muted);">${esc(w.exitRule)}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  let currentTopicFilter = 'Tümü';
+  let topicSubjects = ['Tümü'];
+
+  function renderBlockHTML(item, showEditBtns = false) {
+    const done = !!state.weeklyDone[item.id];
+    let badgeClass = 'badge-ok';
+    if (item.block.includes('Rutin')) badgeClass = 'badge-routine';
+    if (item.block.includes('Deneme') || item.block.includes('Branş')) badgeClass = 'badge-high';
+    const editHtml = showEditBtns ? `
+      <div class="block-actions">
+        <button class="btn btn-sm" onclick="openEditWeeklyModal('${item.id}')" title="Düzenle">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteWeeklyBlock('${item.id}')" title="Sil">🗑️</button>
+      </div>
+    ` : '';
+    return `
+      <div class="block-item ${done ? 'completed' : ''}">
+        <button class="custom-check ${done ? 'checked' : ''}" onclick="toggleWeekly('${item.id}')">${done ? '✓' : ''}</button>
+        <div class="block-content">
+          <div class="block-meta">
+            <span class="badge ${badgeClass}">${esc(item.block)}</span>
+            <span class="badge badge-med">${esc(item.place)}</span>
+            <span style="font-size:12px; color:var(--text-dim);">• ${esc(item.target)}</span>
+          </div>
+          <div class="block-title">${esc(item.task)}</div>
+          <div class="block-desc">${esc(item.desc)}</div>
+        </div>
+        ${editHtml}
+      </div>
+    `;
+  }
+
+  function renderAll() {
+    const totalW = state.weekly.length || 1;
+    const doneW = state.weekly.filter(x => state.weeklyDone[x.id]).length;
+    const pctW = Math.round((doneW / totalW) * 100);
+    document.getElementById('statWeeklyPct').textContent = `%${pctW}`;
+    document.getElementById('statWeeklySub').textContent = `${doneW} / ${state.weekly.length} görev tamamlandı`;
+    document.getElementById('barWeekly').style.width = `${pctW}%`;
+
+    const totalT = state.topics.length || 1;
+    const doneT = state.topics.filter(x => state.topicsDone[x.id]).length;
+    const pctT = Math.round((doneT / totalT) * 100);
+    document.getElementById('statTopicPct').textContent = `%${pctT}`;
+    document.getElementById('statTopicSub').textContent = `${doneT} / ${state.topics.length} başlık tamamlandı`;
+    document.getElementById('barTopics').style.width = `${pctT}%`;
+    document.getElementById('topicCounterLabel').textContent = `${doneT} / ${state.topics.length} tamamlandı`;
+
+    const generalExams = state.exams
+      .filter(e => e.type === 'Genel TYT')
+      .sort((a, b) => parseTRDate(a.date) - parseTRDate(b.date));
+    if (generalExams.length > 0) {
+      const last = generalExams[generalExams.length - 1];
+      document.getElementById('statLastNet').textContent = `${fmt(examNet(last))} Net`;
+      const normal = generalExams.filter(e => !e.easy);
+      const base = normal.length ? normal : generalExams;
+      const avg = base.reduce((acc, cur) => acc + examNet(cur), 0) / base.length;
+      const excluded = generalExams.length - base.length;
+      const lastNormal = base[base.length - 1];
+      const prevNormal = base.length > 1 ? base[base.length - 2] : null;
+      const trend = prevNormal && lastNormal ? ` • Önceki denemeye göre: ${examNet(lastNormal) - examNet(prevNormal) >= 0 ? '+' : ''}${fmt(examNet(lastNormal) - examNet(prevNormal))}` : '';
+      document.getElementById('statAvgNet').textContent = `Genel TYT Ort: ${fmt(avg)} Net (${base.length} deneme${excluded ? ', ' + excluded + ' kolay/özel hariç' : ''})${trend}`;
+    }
+    renderSubjectNets();
+    renderVolumes();
+    renderRoadmap();
+
+    const dashDay = state.selectedDashDay || 'Pazartesi';
+    document.getElementById('dashDayPills').innerHTML = DAYS.map(d => `
+      <button class="day-pill ${d === dashDay ? 'active' : ''}" onclick="selectDashDay('${d}')">${d}</button>
+    `).join('');
+
+    const dayBlocks = state.weekly.filter(x => x.day === dashDay);
+    document.getElementById('dashTodayBlocks').innerHTML = dayBlocks.length
+      ? dayBlocks.map(b => renderBlockHTML(b, false)).join('')
+      : '<p style="color:var(--text-muted); font-size:13px;">Bu gün için blok yok.</p>';
+
+    document.getElementById('allWeeklyContainer').innerHTML = DAYS.map(d => {
+      const items = state.weekly.filter(x => x.day === d);
+      const dDone = items.filter(x => state.weeklyDone[x.id]).length;
+      return `
+        <div style="margin-bottom: 22px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="font-size:15px; color:#c7d2fe;">${d}</h3>
+            <span class="badge ${dDone === items.length && items.length > 0 ? 'badge-ok' : 'badge-low'}">${dDone}/${items.length} tamamlandı</span>
+          </div>
+          ${items.map(b => renderBlockHTML(b, true)).join('')}
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('tempoTableBody').innerHTML = TEMPO_DATA.map(r => `
+      <tr>
+        <td><strong>${esc(r.day)}</strong></td>
+        <td>${esc(r.school)}</td>
+        <td>${esc(r.home)}</td>
+        <td><span class="badge badge-low">${esc(r.target)}</span></td>
+      </tr>
+    `).join('');
+
+    topicSubjects = ['Tümü', ...new Set(state.topics.map(t => t.subject))];
+    if (!topicSubjects.includes(currentTopicFilter)) currentTopicFilter = 'Tümü';
+    document.getElementById('topicFilters').innerHTML = topicSubjects.map((sj, i) => `
+      <button class="day-pill ${currentTopicFilter === sj ? 'active' : ''}" onclick="setTopicFilter(${i})">${esc(sj)}</button>
+    `).join('');
+
+    const filteredTopics = currentTopicFilter === 'Tümü'
+      ? state.topics
+      : state.topics.filter(t => t.subject === currentTopicFilter);
+
+    document.getElementById('topicsTableBody').innerHTML = filteredTopics.map(t => {
+      const done = !!state.topicsDone[t.id];
+      const pClass = t.priority.includes('Çok yüksek') ? 'badge-high' : (t.priority.includes('Yüksek') ? 'badge-med' : 'badge-low');
+      return `
+        <tr style="${done ? 'opacity:0.55;' : ''}">
+          <td><button class="custom-check ${done ? 'checked' : ''}" onclick="toggleTopic('${t.id}')">${done ? '✓' : ''}</button></td>
+          <td><strong>${esc(t.subject)}</strong></td>
+          <td style="${done ? 'text-decoration:line-through;' : ''}">${esc(t.topic)}</td>
+          <td><span class="badge ${pClass}">${esc(t.priority)}</span></td>
+          <td style="color:var(--text-muted);">${esc(t.note)}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-sm" onclick="openEditTopicModal('${t.id}')">✏️</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteTopicItem('${t.id}')">🗑️</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    document.getElementById('dailyTableBody').innerHTML = state.dailyLogs.map(d => `
+      <tr>
+        <td style="white-space:nowrap;">${esc(d.date)}</td>
+        <td>${esc(d.day)}</td>
+        <td><span class="badge badge-low">${esc(d.place)}</span></td>
+        <td><strong>${esc(d.subject)}</strong></td>
+        <td>${esc(d.topic)}</td>
+        <td>${esc(d.target)}</td>
+        <td>${esc(d.actual)}</td>
+        <td>${esc(d.wrong)}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteDailyLog('${d.id}')">Sil</button></td>
+      </tr>
+    `).join('');
+
+    document.getElementById('examsTableBody').innerHTML = [...state.exams].sort((a, b) => parseTRDate(a.date) - parseTRDate(b.date)).map(ex => {
+      const net = fmt(examNet(ex));
+      const typeBadge = ex.type === 'Genel TYT' ? 'badge-low' : 'badge-routine';
+      return `
+        <tr>
+          <td style="white-space:nowrap;"><strong>${esc(ex.date)}</strong></td>
+          <td><span class="badge ${typeBadge}">${esc(ex.type)}</span>${ex.easy ? ' <span class="badge badge-med" title="Ortalamaya katılmaz">kolay</span>' : ''}</td>
+          <td style="white-space:nowrap;">${esc(ex.right)}D / ${esc(ex.wrong)}Y / ${esc(ex.blank)}B</td>
+          <td><span class="badge badge-ok" style="font-size:12.5px;">${net} Net</span></td>
+          <td style="color:var(--text-muted);">${esc(ex.missing)}</td>
+          <td style="color:var(--text-muted);">${esc(ex.careless)}</td>
+          <td>${esc(ex.action)}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteExamLog('${ex.id}')">Sil</button></td>
+        </tr>
+      `;
+    }).join('');
+
+    document.getElementById('resourcesTableBody').innerHTML = state.resources.map(r => `
+      <tr>
+        <td><strong>${esc(r.subject)}</strong></td>
+        <td>${esc(r.teacher)}</td>
+        <td>${esc(r.book)}</td>
+        <td style="color:var(--text-muted);">${esc(r.usage)}</td>
+        <td style="white-space:nowrap;">
+          <a class="btn btn-sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent(r.query || '')}" target="_blank" rel="noopener">▶ YouTube</a>
+        </td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-sm" onclick="openEditResourceModal('${r.id}')">✏️</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteResourceItem('${r.id}')">🗑️</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function setTopicFilter(i) {
+    currentTopicFilter = topicSubjects[i] || 'Tümü';
+    renderAll();
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+  renderAll();
+</script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('SW kaydı başarısız', e); });
+    });
+  }
+</script>
+</body>
+</html>
